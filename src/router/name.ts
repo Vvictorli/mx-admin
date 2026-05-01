@@ -13,6 +13,9 @@ export enum RouteName {
 
   ListPage = 'page-list',
   EditPage = 'page-edit',
+  Movie = 'movie',
+  ListMovie = 'movie-list',
+  EditMovie = 'movie-edit',
   Say = 'say',
   ListSay = 'say-list',
   Project = 'project',

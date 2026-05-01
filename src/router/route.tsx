@@ -5,6 +5,7 @@
 import {
   Book as BookIcon,
   ChartLine as ChartLineIcon,
+  Clapperboard as ClapperboardIcon,
   Clock as ClockIcon,
   Code as CodeIcon,
   Settings as CogsIcon,
@@ -197,6 +198,37 @@ export const routeForMenu: Array<RouteRecordRaw> = [
           icon: <PencilAltIcon />,
         },
         component: () => import('../views/manage-pages/write'),
+      },
+    ],
+  },
+  {
+    path: '/movies',
+    name: RouteName.Movie,
+    redirect: '/movies/list',
+    meta: {
+      title: '光影',
+      icon: <ClapperboardIcon />,
+    },
+    component: $RouterView,
+    children: [
+      {
+        path: 'list',
+        name: RouteName.ListMovie,
+        meta: {
+          title: '管理',
+          icon: <EyeIcon />,
+          query: { page: 1 },
+        },
+        component: () => import('../views/manage-movies/list'),
+      },
+      {
+        path: 'edit',
+        name: RouteName.EditMovie,
+        meta: {
+          title: '编辑',
+          icon: <PencilAltIcon />,
+        },
+        component: () => import('../views/manage-movies/write'),
       },
     ],
   },

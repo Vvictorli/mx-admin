@@ -31,6 +31,15 @@ export const queryKeys = {
     detail: (id: string) => [...queryKeys.pages.details(), id] as const,
   },
 
+  // === 光影 ===
+  movies: {
+    all: ['movies'] as const,
+    lists: () => [...queryKeys.movies.all, 'list'] as const,
+    list: (params?: object) => [...queryKeys.movies.lists(), params] as const,
+    details: () => [...queryKeys.movies.all, 'detail'] as const,
+    detail: (id: string) => [...queryKeys.movies.details(), id] as const,
+  },
+
   // === 分类 ===
   categories: {
     all: ['categories'] as const,
