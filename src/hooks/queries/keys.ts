@@ -40,6 +40,17 @@ export const queryKeys = {
     detail: (id: string) => [...queryKeys.movies.details(), id] as const,
   },
 
+  // === 推荐 ===
+  recommendations: {
+    all: ['recommendations'] as const,
+    lists: () => [...queryKeys.recommendations.all, 'list'] as const,
+    list: (params?: object) =>
+      [...queryKeys.recommendations.lists(), params] as const,
+    details: () => [...queryKeys.recommendations.all, 'detail'] as const,
+    detail: (id: string) =>
+      [...queryKeys.recommendations.details(), id] as const,
+  },
+
   // === 分类 ===
   categories: {
     all: ['categories'] as const,

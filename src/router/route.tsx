@@ -8,6 +8,7 @@ import {
   Clapperboard as ClapperboardIcon,
   Clock as ClockIcon,
   Code as CodeIcon,
+  Compass as CompassIcon,
   Settings as CogsIcon,
   MessageSquare as CommentIcon,
   MessagesSquare as CommentsIcon,
@@ -198,6 +199,37 @@ export const routeForMenu: Array<RouteRecordRaw> = [
           icon: <PencilAltIcon />,
         },
         component: () => import('../views/manage-pages/write'),
+      },
+    ],
+  },
+  {
+    path: '/recommendations',
+    name: RouteName.Recommendation,
+    redirect: '/recommendations/list',
+    meta: {
+      title: '推荐',
+      icon: <CompassIcon />,
+    },
+    component: $RouterView,
+    children: [
+      {
+        path: 'list',
+        name: RouteName.ListRecommendation,
+        meta: {
+          title: '管理',
+          icon: <EyeIcon />,
+          query: { page: 1 },
+        },
+        component: () => import('../views/manage-recommendations/list'),
+      },
+      {
+        path: 'edit',
+        name: RouteName.EditRecommendation,
+        meta: {
+          title: '编辑',
+          icon: <PencilAltIcon />,
+        },
+        component: () => import('../views/manage-recommendations/write'),
       },
     ],
   },
